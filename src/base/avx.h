@@ -5,6 +5,8 @@
 #include <x86intrin.h>
 #endif
 
+#include <cstdint>
+
 #ifdef __AVX__
 
 namespace avx {

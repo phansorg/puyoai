@@ -42,6 +42,47 @@ $ sudo apt-get install libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev
 $ sudo apt-get install libmicrohttpd-dev libffms2-dev libusb-1.0-0-dev
 ```
 
+#### Ubuntu 24.04 / WSL での補足
+
+Ubuntu 24.04 では `libcurl4-nss-dev` が提供されていないため、`libcurl4-openssl-dev` を使います。
+また、`gn` が `ninja` を見つけられるように `ninja-build` を入れておきます。
+
+```shell
+$ sudo apt-get update
+$ sudo apt-get install git clang ninja-build pkg-config
+$ sudo apt-get install libprotobuf-dev libcurl4-openssl-dev
+$ sudo apt-get install libsdl2-dev libsdl2-ttf-dev libsdl2-image-dev
+$ sudo apt-get install libmicrohttpd-dev libffms2-dev libusb-1.0-0-dev
+```
+
+`depot_tools` をシステムに入れたくない場合は、リポジトリ内に置いても構いません。
+
+```shell
+$ cd ~/puyoai
+$ git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git .tools/depot_tools
+$ export PATH="$PWD/.tools/depot_tools:$PATH"
+```
+
+すでに `git clone` で `~/puyoai` にこのリポジトリを取得済みの場合でも、`DEPS` に書かれた `buildtools` や `third_party` を取得するために `gclient sync` が必要です。
+この場合はリポジトリの親ディレクトリで `.gclient` を作ります。
+
+```shell
+$ cd ~
+$ gclient config --unmanaged https://github.com/puyoai/puyoai
+$ gclient sync
+$ cd ~/puyoai
+```
+
+その後、以下で Release ビルドとテストを実行できます。
+
+```shell
+$ buildtools/linux64/gn gen --args="is_debug=false" out/Release
+$ ninja -C out/Release
+$ python build/run_unittest.py --build-dir=out/Release
+```
+
+2026-05-06 時点で、WSL 上の Ubuntu 24.04、clang 18、Python 3 で上記の手順を確認しています。
+
 #### Mac (homebrew 前提)
 
 Xcode、コマンドラインツール、homebrew をインストールしてください。

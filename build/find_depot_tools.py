@@ -53,7 +53,7 @@ def add_depot_tools_to_path():
       return i
     previous_dir = root_dir
     root_dir = os.path.dirname(root_dir)
-  print >> sys.stderr, 'Failed to find depot_tools'
+  sys.stderr.write('Failed to find depot_tools\n')
   return None
 
 DEPOT_TOOLS_PATH = add_depot_tools_to_path()
@@ -62,7 +62,7 @@ DEPOT_TOOLS_PATH = add_depot_tools_to_path()
 def main():
   if DEPOT_TOOLS_PATH is None:
     return 1
-  print DEPOT_TOOLS_PATH
+  print(DEPOT_TOOLS_PATH)
   return 0
 
 

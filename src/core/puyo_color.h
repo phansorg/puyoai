@@ -1,12 +1,13 @@
 #ifndef CORE_PUYO_COLOR_H_
 #define CORE_PUYO_COLOR_H_
 
+#include <cstdint>
 #include <ostream>
 #include <string>
 
 #include <glog/logging.h>
 
-enum class PuyoColor : uint8_t {
+enum class PuyoColor : std::uint8_t {
     EMPTY = 0,
     OJAMA = 1,
     WALL = 2,

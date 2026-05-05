@@ -1,6 +1,7 @@
 #ifndef CORE_FRAME_REQUEST_H_
 #define CORE_FRAME_REQUEST_H_
 
+#include <cstdint>
 #include <string>
 
 #include "core/core_field.h"
@@ -11,9 +12,9 @@
 #include "core/user_event.h"
 
 struct FrameRequestHeader {
-    explicit FrameRequestHeader(uint32_t size = 0) : size(size) {}
+    explicit FrameRequestHeader(std::uint32_t size = 0) : size(size) {}
 
-    uint32_t size;
+    std::uint32_t size;
 };
 
 struct PlayerFrameRequest {

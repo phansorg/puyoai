@@ -9,13 +9,15 @@ from __future__ import print_function
 import argparse
 import find_depot_tools
 import os
+import subprocess
 import sys
 
 SCRIPT_DIR = os.path.dirname(__file__)
 
 sys.path.append(os.path.join(SCRIPT_DIR, os.pardir, "third_party",
                              "subprocess32"))
-import subprocess32
+if sys.version_info[0] < 3:
+  import subprocess32 as subprocess
 
 
 CLIENT_ABS_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, '..'))
@@ -33,12 +35,14 @@ def TestNames(case_key):
     test case names.
   """
   gn_py_path = os.path.join(find_depot_tools.DEPOT_TOOLS_PATH, 'gn.py')
-  output = subprocess32.check_output([sys.executable,
-                                      gn_py_path,
-                                      'ls', '.', '//%s/*' % case_key,
-                                      '--testonly=true',
-                                      '--type=executable',
-                                      '--as=output'])
+  output = subprocess.check_output([sys.executable,
+                                    gn_py_path,
+                                    'ls', '.', '//%s/*' % case_key,
+                                    '--testonly=true',
+                                    '--type=executable',
+                                    '--as=output'])
+  if not isinstance(output, str):
+    output = output.decode('utf-8')
 
   # Don't include perftest.
   return [test for test in output.split() if 'perftest' not in test]
@@ -71,9 +75,9 @@ def RunTest(build_dir, case_opt, non_stop):
     for case in case_names:
       try:
         sys.stdout.write("\nINFO: case: " + case + "\n")
-        return_code = subprocess32.call(os.path.join('.', case),
-                                        stdout=sys.stdout, stderr=sys.stderr,
-                                        timeout=60)
+        return_code = subprocess.call(os.path.join('.', case),
+                                      stdout=sys.stdout, stderr=sys.stderr,
+                                      timeout=60)
         if return_code != 0:
           error_message = case + " failed"
           raise TestError(error_message)

@@ -1,15 +1,16 @@
 #ifndef CORE_FRAME_RESPONSE_H_
 #define CORE_FRAME_RESPONSE_H_
 
+#include <cstdint>
 #include <string>
 
 #include "core/decision.h"
 #include "core/key_set.h"
 
 struct FrameResponseHeader {
-    explicit FrameResponseHeader(uint32_t size = 0) : size(size) {}
+    explicit FrameResponseHeader(std::uint32_t size = 0) : size(size) {}
 
-    uint32_t size;
+    std::uint32_t size;
 };
 
 struct FrameResponse {

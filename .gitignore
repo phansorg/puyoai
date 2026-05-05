@@ -1,4 +1,5 @@
 /buildtools
+/.tools
 
 /out
 .DS_Store
@@ -7,6 +8,6 @@ Makefile
 *.a
 CMakeCache.txt
 CMakeFiles
+__pycache__/
 *.pyc
 /.vscode
-

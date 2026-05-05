@@ -7,6 +7,7 @@
 #include <climits>
 #include <functional>
 #include <iterator>
+#include <limits>
 
 #include <gflags/gflags.h>
 #include <glog/logging.h>
